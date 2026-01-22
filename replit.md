@@ -52,9 +52,18 @@ The frontend follows a page-based architecture with shared components. Role-base
 - Middleware `isAuthenticated` protects API routes
 
 ### Real-time Updates
-- WebSocket server on `/ws` path
-- Clients connect with userId for targeted broadcasts
+- WebSocket server on `/ws` path with session-based authentication
+- Origin validation prevents cross-site WebSocket connections
+- Session cookie signature verification ensures secure connections
 - Events: ticket_created, ticket_updated, ticket_assigned, new_response, notification
+
+### Security Features
+- Role-based access control on all ticket endpoints
+- Customers can only access their own tickets
+- Agents/supervisors can access all tickets
+- Role escalation prevention (users cannot self-promote to supervisor)
+- Internal ticket notes hidden from customers
+- Signed session cookies with expiry validation
 
 ## External Dependencies
 
